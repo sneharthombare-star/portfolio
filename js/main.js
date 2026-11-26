@@ -285,8 +285,6 @@
     $("#about-skills").innerHTML = SITE.skills.map((s) => `<li>${esc(s)}</li>`).join("");
 
     // Contact
-    const mail = $("#contact-email");
-    mail.href = `mailto:${SITE.email}`;
     $("#contact-linkedin").href = SITE.linkedin;
 
     document.querySelectorAll(".section__head, .about, .contact, .bento > *").forEach((el) => el.classList.add("reveal"));

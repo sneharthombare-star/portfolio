@@ -2,7 +2,7 @@
   ─────────────────────────────────────────────────────────────
   EDIT YOUR CONTENT HERE
   ─────────────────────────────────────────────────────────────
-  • SITE  – your name, title, email, LinkedIn, bio and skills.
+  • SITE  – your name, title, LinkedIn, bio and skills.
   • PROJECTS – one entry per project. Order = order on the site
     (the first 4 rotate in the hero).
       image:      put a photo in /images and set e.g. "images/it-office.jpg".
@@ -16,7 +16,6 @@
 window.SITE = {
   name: "Sneha Thombare",
   title: "Construction Project Manager",
-  email: "sneha.r.thombare@gmail.com",
   linkedin: "https://www.linkedin.com/in/sneha-thombare",
   intro:
     "Architecture-trained project coordinator with 10+ years delivering commercial, industrial and residential projects, from feasibility and permitting through construction.",
