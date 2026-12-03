@@ -20,7 +20,7 @@ window.SITE = {
   intro:
     "Architecture-trained project coordinator with 10+ years delivering commercial, industrial and residential projects, from feasibility and permitting through construction.",
   bio: [
-    "I'm an architecture-trained project coordinator based in Pickering, Ontario, with more than ten years of experience delivering commercial, industrial and residential projects from feasibility and permitting through construction.",
+    "I'm an architecture-trained project coordinator based in Toronto, Ontario, with more than ten years of experience delivering commercial, industrial and residential projects from feasibility and permitting through construction.",
     "I've led permitting and authority approvals on buildings up to 12 storeys and 122,000 m², managed design change requests, and tracked schedules, progress and deficiencies through site visits. Across 30+ projects I've led design teams and coordinated MEP, structural and site teams with clients and authorities.",
     "I hold a Master of Science in Project Management (Construction Management) from Northeastern University, Toronto, and a Bachelor of Architecture from the University of Mumbai.",
   ],
