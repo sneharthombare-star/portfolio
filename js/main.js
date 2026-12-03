@@ -93,6 +93,29 @@
   }
   const href = (p) => `project.html?p=${encodeURIComponent(p.slug)}`;
 
+  /* ─────────── Analytics events ───────────
+     Sent to Google Analytics only on the live site (gtag is not loaded locally).
+     The GA snippet runs after this file, so wait for page load if needed. */
+  function track(name, params) {
+    const send = () => window.gtag && window.gtag("event", name, params);
+    if (window.gtag) send();
+    else window.addEventListener("load", send, { once: true });
+  }
+  const linkPlace = (a) =>
+    a.closest(".stage") ? "hero" :
+    a.closest("#bento-feature") ? "featured_highlight" :
+    a.closest("#project-grid") ? "project_grid" :
+    a.closest(".case__pager") ? "previous_next" : "other";
+
+  // Clicks on any link to a project page → "select_project"
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href*="project.html?p="]');
+    if (!a) return;
+    const slug = new URL(a.href, location.href).searchParams.get("p");
+    const p = PROJECTS.find((x) => x.slug === slug);
+    if (p) track("select_project", { project_name: p.title, project_category: p.category, link_location: linkPlace(a) });
+  });
+
   /* ─────────── Shared bits ─────────── */
   document.querySelectorAll("#year").forEach((el) => (el.textContent = new Date().getFullYear()));
   document.querySelectorAll("[data-site]").forEach((el) => {
@@ -311,6 +334,7 @@
     const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
     const next = PROJECTS[(i + 1) % PROJECTS.length];
     document.title = `${p.title} · Sneha Thombare`;
+    track("view_project", { project_name: p.title, project_category: p.category });
     main.innerHTML = `
       <section class="sheet case__hero">
         <div class="case__intro">
