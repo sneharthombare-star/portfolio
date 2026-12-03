@@ -29,5 +29,18 @@
   </div>
   <script src="js/data.js?v=20261202"></script>
   <script src="js/main.js?v=20261202"></script>
+  <!-- Google Analytics (only on the live site, not local previews) -->
+  <script>
+    if (/(^|\.)snehathombare\.com$/.test(location.hostname)) {
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=G-7P88HNL38D";
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", "G-7P88HNL38D");
+    }
+  </script>
 </body>
 </html>
